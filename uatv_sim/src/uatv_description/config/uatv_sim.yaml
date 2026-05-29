@@ -1,0 +1,36 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000
+
+    ackermann_steering_controller:
+      type: ackermann_steering_controller/AckermannSteeringController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+ackermann_steering_controller:
+  ros__parameters:
+    traction_joints_names:
+      - rrj
+      - rlj
+    traction_joints_state_names:
+      - rrj
+      - rlj
+    steering_joints_names:
+      - rsj
+      - lsj
+    wheelbase: 1.572
+    traction_wheels_radius: 0.31
+    traction_track_width: 1.256
+    steering_track_width: 0.822
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    enable_odom_tf: false
+    use_sim_time: true
+    reference_timeout: 10.0
+    open_loop: true
+    front_steering: true
+    velocity_rolling_window_size: 10
+    publish_rate: 50.0
+    position_feedback: false
+    odom_only_twist: true
